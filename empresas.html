@@ -266,20 +266,28 @@
                             </div>
 
                             <!-- 2. Número de Sucursales con Botones +/- Estilo Baseline -->
-                            <div id="contenedor-sucursales">
+                            <div id="contenedor-sucursales" class="flex-1">
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-white/80 mb-2">
                                     2. Propiedades o plantas a evaluar
                                 </label>
-                                <div class="flex items-center gap-3">
+                                <div id="grupo-sucursales" class="flex items-center gap-3 transition-opacity">
                                     <div class="flex items-center rounded-pill bg-black/35 border border-white/20 p-1 w-44 shrink-0">
                                         <button type="button" onclick="cambiarSucursales(-1)" class="w-10 h-10 rounded-pill bg-white/10 hover:bg-brand-light hover:text-brand-deep text-white font-bold transition-colors text-lg">-</button>
                                         <input type="number" id="num-sucursales" oninput="calcularCotizacion()" value="1" min="1" max="50" class="w-full text-center bg-transparent font-bold text-white outline-none text-lg">
                                         <button type="button" onclick="cambiarSucursales(1)" class="w-10 h-10 rounded-pill bg-white/10 hover:bg-brand-light hover:text-brand-deep text-white font-bold transition-colors text-lg">+</button>
                                     </div>
-                                    <span class="text-xs text-white/70 font-body leading-snug">
+                                    <span id="texto-sucursales" class="text-xs text-white/70 font-body leading-snug">
                                         La 1.ª propiedad va en el paquete; cada propiedad adicional (Paquete 3) suma $85,000 + IVA.
                                     </span>
                                 </div>
+                            </div>
+
+                            <!-- Panel para la opción a medida (ocupa el lugar del selector de propiedades) -->
+                            <div id="nota-coa" style="display:none" class="flex-1 flex-col justify-center rounded-2xl border border-white/15 bg-black/20 p-5">
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-light mb-2">Cotización a medida</p>
+                                <p class="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
+                                    Para la Cédula de Operación Anual (COA) y otros requerimientos fuera de los paquetes estándar, evaluamos tu caso y definimos el alcance y la tarifa antes de iniciar.
+                                </p>
                             </div>
 
                             <!-- Resultado de Cotización -->
@@ -766,7 +774,7 @@
                             <circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/>
                         </svg>
                         <span class="text-white font-medium">Ruta Sustentable</span>
-                        <span>© 2026 M.C. Jesús Margil Coronado G. Todos los derechos reservados.</span>
+                        <span>© 2026. Todos los derechos reservados.</span>
                     </div>
                     <div class="flex flex-wrap justify-center gap-6">
                         <a href="legales.html" class="hover:text-white transition-colors">Privacidad</a>
@@ -815,6 +823,9 @@
             }
 
             const contenedorSucursales = document.getElementById('contenedor-sucursales');
+            const notaCoa = document.getElementById('nota-coa');
+            const grupoSucursales = document.getElementById('grupo-sucursales');
+            const textoSucursales = document.getElementById('texto-sucursales');
             const precioDisplay = document.getElementById('precio-display');
             const desglose = document.getElementById('desglose-cotizacion');
             const btnContinuarTexto = document.getElementById('btn-continuar-texto');
@@ -822,6 +833,7 @@
 
             if (servicio === 'coa') {
                 contenedorSucursales.style.display = 'none';
+                notaCoa.style.display = 'flex';
                 precioDisplay.innerHTML = 'Previa evaluación técnica';
                 desglose.innerHTML = '';
                 btnContinuarTexto.textContent = 'Solicitar Cotización a Medida';
@@ -831,8 +843,15 @@
             const paquete = paquetes[servicio];
             // El Paquete 1 cubre una propiedad; el escalamiento multi-sitio (Paquete 3) se cotiza bajo el estándar integral.
             const multiSitio = servicio === 'integral';
-            contenedorSucursales.style.display = multiSitio ? 'block' : 'none';
-            if (!multiSitio) sucursales = 1;
+            notaCoa.style.display = 'none';
+            contenedorSucursales.style.display = 'block';
+            // El selector siempre ocupa su lugar para que la tarjeta no cambie de forma: en el Paquete 1 queda deshabilitado.
+            grupoSucursales.style.opacity = multiSitio ? '' : '0.45';
+            grupoSucursales.querySelectorAll('button, input').forEach(el => { el.disabled = !multiSitio; });
+            textoSucursales.textContent = multiSitio
+                ? 'La 1.ª propiedad va en el paquete; cada propiedad adicional (Paquete 3) suma $85,000 + IVA.'
+                : 'El Paquete 1 cubre una propiedad. Para varias propiedades, elige el Paquete 2.';
+            if (!multiSitio) { sucursales = 1; sucursalesInput.value = 1; }
 
             const adicionales = sucursales - 1;
             const subtotal = paquete.precio + adicionales * costoPorSucursalExtra;
