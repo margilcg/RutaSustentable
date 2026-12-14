@@ -407,6 +407,7 @@
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Informe técnico ejecutivo firmado (PDF)</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Memoria de cálculo trazable (Excel)</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Hoja de ruta de descarbonización (resumen)</span></li>
+                            <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Llamada de 60 min para presentar y explicar los resultados</span></li>
                         </ul>
                     </article>
 
@@ -425,6 +426,7 @@
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Comparativo histórico contra inventarios previos</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Hoja de ruta detallada y priorizada</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Sesión ejecutiva de resultados (Dirección / Operaciones / EHS)</span></li>
+                            <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Ronda de seguimiento a 30 días: resolvemos dudas de tu equipo o de tu verificador y ajustamos el inventario por datos faltantes</span></li>
                         </ul>
                     </article>
 
@@ -576,6 +578,18 @@
                                     <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="text-slate-300">—</span></td>
                                     <td class="py-3 px-2 text-center text-xs sm:text-sm bg-brand-primary/5"><span class="inline-flex items-center gap-1 text-brand-primary font-semibold">✓ <span class="hidden sm:inline">Incluido</span></span></td>
                                     <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="inline-flex items-center gap-1 text-brand-primary font-semibold">✓ <span class="hidden sm:inline">Incluido</span></span></td>
+                                </tr>
+                                <tr class="border-t border-slate-200/80 bg-brand-surface/60">
+                                <td class="py-3 pr-3 pl-4 text-xs sm:text-sm text-brand-ink font-body leading-snug">Llamadas con el consultor (video, 60 min)</td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="text-brand-soft font-medium">1</span></td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm bg-brand-primary/5"><span class="text-brand-soft font-medium">2</span></td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="text-brand-soft font-medium">1 por sitio</span></td>
+                                </tr>
+                                <tr class="border-t border-slate-200/80 bg-white">
+                                <td class="py-3 pr-3 pl-4 text-xs sm:text-sm text-brand-ink font-body leading-snug">Ronda de seguimiento a 30 días (dudas del equipo o del verificador, ajustes por datos faltantes)</td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="text-slate-300">—</span></td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm bg-brand-primary/5"><span class="inline-flex items-center gap-1 text-brand-primary font-semibold">✓ <span class="hidden sm:inline">Incluido</span></span></td>
+                                <td class="py-3 px-2 text-center text-xs sm:text-sm"><span class="text-slate-300">—</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1285,7 +1299,12 @@
             const panel = document.getElementById('side-menu');
             if (!panel || !panel.classList.contains('open')) { if (despues) despues(); return; }
             if (history.state && history.state.sideMenu) {
-                if (despues) window.addEventListener('popstate', () => despues(), { once: true });
+                if (despues) {
+                    // Sin restauración automática del scroll, para que el salto al ancla no se anule.
+                    const rest = history.scrollRestoration;
+                    history.scrollRestoration = 'manual';
+                    window.addEventListener('popstate', () => { despues(); setTimeout(() => { history.scrollRestoration = rest; }, 400); }, { once: true });
+                }
                 history.back();
             } else {
                 setMenuUI(false);
@@ -1298,6 +1317,15 @@
         });
         if (history.state && history.state.sideMenu) history.replaceState(null, '');
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        // Tras cerrar con "atrás" el navegador restaura el scroll anterior; por eso el salto a un ancla se hace después, a mano.
+        function irAEnlace(a) {
+            const u = new URL(a.href, location.href);
+            if (u.hash.length > 1 && u.href.split('#')[0] === location.href.split('#')[0]) {
+                const el = document.getElementById(decodeURIComponent(u.hash.slice(1)));
+                if (el) { history.pushState(null, '', u.hash); el.scrollIntoView(); return; }
+            }
+            location.href = a.href;
+        }
         // Enlaces del menú: se cierra primero (para no dejar entradas fantasma en el historial) y luego se navega.
         document.addEventListener('click', (e) => {
             const a = e.target.closest && e.target.closest('#side-menu a[href]');
@@ -1305,7 +1333,7 @@
             const href = a.getAttribute('href') || '';
             if (a.target === '_blank' || href.startsWith('mailto:')) { cerrarMenu(); return; }
             e.preventDefault();
-            cerrarMenu(() => { location.href = a.href; });
+            cerrarMenu(() => setTimeout(() => irAEnlace(a), 60));
         });
         // Deslizar el panel hacia la derecha lo cierra.
         (function () {
