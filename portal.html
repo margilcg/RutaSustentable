@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Portal de clientes | Ruta Sustentable</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334d399' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M4.8 5.6A9 9 0 0 0 4.8 18.4'/%3E%3Cpath d='M19.2 5.6a9 9 0 0 1 0 12.8'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { brand: { deep: '#0b2228', navy: '#0f2f63', primary: '#059669', light: '#34d399', surface: '#f3f5f4', ink: '#0f172a', soft: '#64748b' } },
+                fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Onest', 'Inter', 'sans-serif'] }
+            } }
+        };
+    </script>
+    <style>
+        html { background: #0b2228; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: radial-gradient(1200px 600px at 85% -10%, rgba(52,211,153,.18), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(15,47,99,.55), transparent 60%), #0b2228; color: #e2e8f0; min-height: 100svh; }
+        .font-display { font-family: 'Onest', 'Inter', sans-serif; }
+        .panel { background: #fff; color: #0f172a; border-radius: 1.25rem; box-shadow: 0 20px 60px -20px rgba(0,0,0,.55); }
+        .campo { width: 100%; border: 1px solid #cbd5e1; border-radius: .75rem; padding: .75rem 1rem; font-size: .95rem; outline: none; background: #fff; }
+        .campo:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,.18); }
+        .boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: #0b2228; color: #fff; font-weight: 600; font-size: .9rem; border-radius: 9999px; padding: .8rem 1.4rem; transition: background .2s; }
+        .boton:hover { background: #059669; }
+        .boton[disabled] { opacity: .55; cursor: wait; }
+        .boton-suave { border: 1px solid #cbd5e1; color: #0f172a; background: #fff; font-weight: 600; font-size: .85rem; border-radius: 9999px; padding: .55rem 1.1rem; transition: border-color .2s; }
+        .boton-suave:hover { border-color: #059669; color: #059669; }
+        .oculto { display: none !important; }
+        table.desglose { width: 100%; border-collapse: collapse; font-size: .8rem; }
+        table.desglose th { text-align: left; background: #0b2228; color: #fff; padding: .5rem .6rem; font-weight: 600; white-space: nowrap; }
+        table.desglose td { padding: .45rem .6rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        table.desglose td.num, table.desglose th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+
+<header class="max-w-5xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between gap-3" style="padding-top: max(1.5rem, env(safe-area-inset-top));">
+    <a href="index.html" class="flex items-center gap-2.5 text-white">
+        <svg class="w-7 h-7 text-brand-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M4.8 5.6A9 9 0 0 0 4.8 18.4"/><path d="M19.2 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="font-display font-semibold tracking-[0.2em] text-xs sm:text-sm uppercase">Ruta <span class="text-brand-light">Sustentable</span></span>
+    </a>
+    <div class="flex items-center gap-3 text-sm">
+        <button id="btnSalir" type="button" class="oculto text-white/80 hover:text-white border border-white/25 rounded-full px-4 py-1.5">Cerrar sesión</button>
+        <a href="empresas.html" class="text-white/70 hover:text-white">← Empresas</a>
+    </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 py-8">
+
+    <!-- ===== Inicio de sesión ===== -->
+    <section id="vistaLogin" class="max-w-md mx-auto">
+        <div class="panel p-7 sm:p-9">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary">Portal de clientes</p>
+            <h1 class="font-display text-2xl font-semibold text-brand-ink mt-1">Revisa y descarga tus documentos</h1>
+            <p class="text-sm text-brand-soft mt-2">Entra con el correo y la contraseña que te enviamos para consultar tu cálculo y descargar tus entregables.</p>
+            <form id="formLogin" class="mt-6 space-y-4" novalidate>
+                <label class="block text-sm font-medium text-brand-ink">Correo
+                    <input id="lgCorreo" class="campo mt-1" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+                </label>
+                <label class="block text-sm font-medium text-brand-ink">Contraseña
+                    <input id="lgPass" class="campo mt-1" type="password" autocomplete="current-password" required>
+                </label>
+                <p id="lgError" role="alert" class="oculto text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+                <button id="lgBoton" type="submit" class="boton w-full">Iniciar sesión</button>
+                <p id="lgEspera" class="oculto text-xs text-brand-soft text-center">Conectando… si el servidor estaba en reposo puede tardar hasta un minuto.</p>
+            </form>
+            <p class="text-xs text-brand-soft mt-5">¿Olvidaste tu contraseña o no tienes acceso? Escríbenos a <a class="text-brand-primary underline" href="mailto:contacto@rutasustentable.com">contacto@rutasustentable.com</a>.</p>
+        </div>
+    </section>
+
+    <!-- ===== Cambio de contraseña obligatorio ===== -->
+    <section id="vistaCambio" class="oculto max-w-md mx-auto">
+        <div class="panel p-7 sm:p-9">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary">Primer ingreso</p>
+            <h1 class="font-display text-2xl font-semibold text-brand-ink mt-1">Crea tu contraseña</h1>
+            <p class="text-sm text-brand-soft mt-2">La contraseña temporal que recibiste solo sirve para este primer paso. Elige una propia de al menos 12 caracteres, con letras y números.</p>
+            <form id="formCambio" class="mt-6 space-y-4" novalidate>
+                <input type="email" id="cbCorreoOculto" class="oculto" autocomplete="username" tabindex="-1" aria-hidden="true">
+                <label class="block text-sm font-medium text-brand-ink">Nueva contraseña
+                    <input id="cbNueva" class="campo mt-1" type="password" autocomplete="new-password" minlength="12" required>
+                </label>
+                <label class="block text-sm font-medium text-brand-ink">Repítela
+                    <input id="cbRepetir" class="campo mt-1" type="password" autocomplete="new-password" minlength="12" required>
+                </label>
+                <p id="cbError" role="alert" class="oculto text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+                <button id="cbBoton" type="submit" class="boton w-full">Guardar y continuar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== Cuenta ===== -->
+    <section id="vistaCuenta" class="oculto">
+        <div class="mb-6">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-light">Portal de clientes</p>
+            <h1 id="ctEmpresa" class="font-display text-2xl sm:text-3xl font-semibold text-white mt-1 break-words"></h1>
+        </div>
+
+        <div class="panel p-6 sm:p-8">
+            <h2 class="font-display text-lg font-semibold text-brand-ink">Tus documentos</h2>
+            <p class="text-sm text-brand-soft mt-1">Se conservan <span id="ctMeses">12</span> meses a partir de la entrega final y después se eliminan de forma segura, como indica nuestro <a href="legales.html" class="text-brand-primary underline">Aviso de Privacidad</a>. Descárgalos y guárdalos en tus propios archivos.</p>
+            <ul id="ctDocumentos" class="mt-4 divide-y divide-slate-200"></ul>
+            <p id="ctSinDocs" class="oculto text-sm text-brand-soft mt-4">Todavía no hay documentos disponibles. Te avisaremos por correo cuando estén listos.</p>
+            <p id="ctErrorDescarga" role="alert" class="oculto mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3"></p>
+        </div>
+
+        <div id="ctCalculosBloque" class="mt-6 oculto">
+            <h2 class="font-display text-lg font-semibold text-white mb-3">Tu cálculo</h2>
+            <div id="ctCalculos" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <p id="mensajeGlobal" class="oculto max-w-md mx-auto mt-4 text-sm text-amber-100 bg-amber-500/15 border border-amber-300/30 rounded-lg p-3"></p>
+</main>
+
+<footer class="max-w-5xl mx-auto px-5 pb-10 text-xs text-white/50 flex flex-wrap items-center justify-between gap-2">
+    <span>© 2026 Ruta Sustentable</span>
+    <span><a href="legales.html" class="hover:text-white">Privacidad y términos</a> · <a href="mailto:contacto@rutasustentable.com" class="hover:text-white">contacto@rutasustentable.com</a></span>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+    const API = 'https://rutasustentable-consultor-a.onrender.com';
+    const CLAVE_TOKEN = 'rs_portal_token';          // sessionStorage: se borra al cerrar la pestaña
+    const INACTIVIDAD_MS = 30 * 60 * 1000;
+    const $ = (id) => document.getElementById(id);
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fecha = (iso) => { const d = iso ? new Date(String(iso).length === 10 ? iso + 'T12:00:00' : iso) : null; return d && !isNaN(d) ? d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'; };
+    const num = (v, dec = 3) => (typeof v === 'number' && isFinite(v)) ? v.toLocaleString('es-MX', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : '—';
+    const tam = (n) => n == null ? '' : (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+    const TIPOS = { informe_pdf: 'Informe', memoria_calculo: 'Memoria de cálculo (Excel)', otro: 'Documento' };
+
+    let token = sessionStorage.getItem(CLAVE_TOKEN) || '';
+    let correoSesion = '';
+    let temporizador = null;
+
+    function vista(nombre) {
+        ['vistaLogin', 'vistaCambio', 'vistaCuenta'].forEach((v) => $(v).classList.toggle('oculto', v !== nombre));
+        $('btnSalir').classList.toggle('oculto', nombre === 'vistaLogin');
+        $('mensajeGlobal').classList.add('oculto');
+        if (nombre !== 'vistaLogin') reiniciarInactividad();
+    }
+    function mensaje(texto) { const m = $('mensajeGlobal'); m.textContent = texto; m.classList.toggle('oculto', !texto); }
+    function error(id, texto) { const e = $(id); e.textContent = texto || ''; e.classList.toggle('oculto', !texto); }
+
+    function cerrarSesion(aviso) {
+        token = ''; correoSesion = '';
+        sessionStorage.removeItem(CLAVE_TOKEN);
+        clearTimeout(temporizador);
+        $('lgPass').value = '';
+        vista('vistaLogin');
+        if (aviso) mensaje(aviso);
+    }
+    function reiniciarInactividad() {
+        clearTimeout(temporizador);
+        temporizador = setTimeout(() => cerrarSesion('Cerramos tu sesión por inactividad. Vuelve a iniciar sesión.'), INACTIVIDAD_MS);
+    }
+    ['click', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { if (token) reiniciarInactividad(); }, { passive: true }));
+
+    async function api(ruta, opciones = {}) {
+        const cabeceras = { ...(opciones.headers || {}) };
+        if (token) cabeceras['Authorization'] = 'Bearer ' + token;
+        let resp;
+        try { resp = await fetch(API + ruta, { ...opciones, headers: cabeceras }); }
+        catch (e) { throw Object.assign(new Error('No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.'), { red: true }); }
+        let datos = null;
+        try { datos = await resp.json(); } catch (_) { /* sin cuerpo */ }
+        if (!resp.ok) throw Object.assign(new Error((datos && datos.detail) || 'Ocurrió un error. Inténtalo de nuevo.'), { estado: resp.status });
+        return datos;
+    }
+
+    /* ---------- inicio de sesión ---------- */
+    $('formLogin').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const correo = $('lgCorreo').value.trim(), pass = $('lgPass').value;
+        if (!correo || !pass) { error('lgError', 'Escribe tu correo y tu contraseña.'); return; }
+        error('lgError', ''); mensaje('');
+        $('lgBoton').disabled = true; $('lgEspera').classList.remove('oculto');
+        try {
+            const r = await api('/portal/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ correo, password: pass }) });
+            token = r.access_token; correoSesion = correo;
+            sessionStorage.setItem(CLAVE_TOKEN, token);
+            $('lgPass').value = '';
+            if (r.debe_cambiar_password) { $('cbCorreoOculto').value = correo; vista('vistaCambio'); $('cbNueva').focus(); }
+            else await cargarCuenta();
+        } catch (err) {
+            error('lgError', err.message);
+        } finally {
+            $('lgBoton').disabled = false; $('lgEspera').classList.add('oculto');
+        }
+    });
+
+    /* ---------- cambio de contraseña ---------- */
+    $('formCambio').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const a = $('cbNueva').value, b = $('cbRepetir').value;
+        if (a !== b) { error('cbError', 'Las dos contraseñas no coinciden.'); return; }
+        if (a.length < 12 || !/[A-Za-z]/.test(a) || !/[0-9]/.test(a)) { error('cbError', 'Usa al menos 12 caracteres, combinando letras y números.'); return; }
+        error('cbError', ''); $('cbBoton').disabled = true;
+        try {
+            await api('/portal/cambiar-password', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password_nueva: a }) });
+            $('cbNueva').value = ''; $('cbRepetir').value = '';
+            await cargarCuenta();
+        } catch (err) {
+            if (err.estado === 401) cerrarSesion('Tu sesión venció. Inicia sesión de nuevo.');
+            else error('cbError', err.message);
+        } finally { $('cbBoton').disabled = false; }
+    });
+
+    /* ---------- cuenta ---------- */
+    async function cargarCuenta() {
+        try {
+            const d = await api('/portal/mi-cuenta');
+            $('ctEmpresa').textContent = d.empresa;
+            $('ctMeses').textContent = d.retencion_meses;
+            const docs = d.documentos || [];
+            $('ctSinDocs').classList.toggle('oculto', docs.length > 0);
+            $('ctDocumentos').innerHTML = docs.map((x) => `<li class="py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0"><p class="font-medium text-brand-ink break-words">${esc(x.nombre_archivo)}</p>
+                <p class="text-xs text-brand-soft">${esc(TIPOS[x.tipo] || 'Documento')}${x.tamano_bytes ? ' · ' + esc(tam(x.tamano_bytes)) : ''} · Entregado el ${esc(fecha(x.entrega_final))} · Disponible hasta el ${esc(fecha(x.vence_en))}</p></div>
+                <button type="button" class="boton-suave" data-descargar="${esc(x.id)}">Descargar</button></li>`).join('');
+            const calcs = d.calculos || [];
+            $('ctCalculosBloque').classList.toggle('oculto', calcs.length === 0);
+            $('ctCalculos').innerHTML = calcs.map(tarjetaCalculo).join('');
+            vista('vistaCuenta');
+        } catch (err) {
+            if (err.estado === 403 && err.message === 'cambiar_password') { vista('vistaCambio'); return; }
+            if (err.estado === 401) { cerrarSesion('Tu sesión venció. Inicia sesión de nuevo.'); return; }
+            cerrarSesion(err.message);
+        }
+    }
+
+    function tarjetaCalculo(c) {
+        const kpi = (t, v, fuerte) => `<div class="rounded-xl p-3 ${fuerte ? 'bg-brand-deep text-white' : 'bg-brand-surface text-brand-ink'}"><p class="text-[10px] uppercase tracking-wider ${fuerte ? 'text-brand-light' : 'text-brand-soft'} font-semibold">${esc(t)}</p><p class="font-display text-lg font-bold mt-1 break-all">${esc(num(v))}</p><p class="text-[10px] ${fuerte ? 'text-emerald-200' : 'text-brand-soft'}">tCO₂e</p></div>`;
+        const evitadas = typeof c.emisiones_evitadas_tCO2e === 'number' && c.emisiones_evitadas_tCO2e !== 0
+            ? `<p class="mt-3 text-xs text-brand-soft bg-emerald-50 border border-emerald-200 rounded-lg p-3">Emisiones evitadas por economía circular: <strong class="text-brand-ink">${esc(num(c.emisiones_evitadas_tCO2e))} tCO₂e</strong>. Se informan por separado y no se restan de tu huella bruta.</p>` : '';
+        return `<article class="panel p-5 sm:p-6" data-calculo="${esc(c.id)}">
+            <div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="font-display font-semibold text-brand-ink">Inventario de emisiones${c.anio ? ' ' + esc(c.anio) : ''}</h3><span class="text-xs text-brand-soft">${esc(c.sector || '')}</span></div>
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">${kpi('Alcance 1', c.alcance_1_tCO2e)}${kpi('Alcance 2', c.alcance_2_tCO2e)}${kpi('Alcance 3', c.alcance_3_tCO2e)}${kpi('Huella total bruta', c.huella_total_tCO2e, true)}</div>
+            ${evitadas}
+            <button type="button" class="boton-suave mt-4" data-desglose="${esc(c.id)}">Ver desglose del cálculo</button>
+            <div class="oculto mt-4" data-detalle="${esc(c.id)}"></div></article>`;
+    }
+
+    async function verDesglose(id, boton) {
+        const caja = document.querySelector(`[data-detalle="${CSS.escape(String(id))}"]`);
+        if (!caja.classList.contains('oculto')) { caja.classList.add('oculto'); boton.textContent = 'Ver desglose del cálculo'; return; }
+        boton.disabled = true;
+        try {
+            if (!caja.dataset.listo) {
+                const d = await api('/portal/calculos/' + encodeURIComponent(id));
+                const cats = d.alcance_3_por_categoria_tCO2e && typeof d.alcance_3_por_categoria_tCO2e === 'object'
+                    ? Object.entries(d.alcance_3_por_categoria_tCO2e).filter(([, v]) => typeof v === 'number' && v !== 0) : [];
+                const filas = (d.desglose || []).map((f) => `<tr><td>${esc(f.concepto)}</td><td>${esc(f.alcance)}</td><td>${esc(f.categoria || '')}</td><td class="num">${esc(num(f.cantidad, 2))}</td><td class="num">${esc(num(f.factor_kgCO2e_unidad, 4))}</td><td>${esc(f.fuente || '')}</td><td class="num">${esc(num(f.tCO2e))}</td></tr>`).join('');
+                caja.innerHTML = (cats.length ? `<p class="text-xs font-semibold uppercase tracking-wider text-brand-soft mb-1">Alcance 3 por categoría</p><ul class="text-sm mb-4 grid sm:grid-cols-2 gap-x-6">${cats.map(([k, v]) => `<li class="flex justify-between gap-3 border-b border-slate-100 py-1"><span>${esc(k)}</span><span class="tabular-nums">${esc(num(v))} tCO₂e</span></li>`).join('')}</ul>` : '') +
+                    `<div class="overflow-x-auto rounded-lg border border-slate-200"><table class="desglose"><thead><tr><th>Concepto</th><th>Alcance</th><th>Categoría</th><th class="num">Cantidad</th><th class="num">Factor (kgCO₂e/u)</th><th>Fuente</th><th class="num">tCO₂e</th></tr></thead><tbody>${filas || '<tr><td colspan="7">Sin desglose disponible.</td></tr>'}</tbody></table></div>
+                    <p class="mt-2 text-xs text-brand-soft">Cálculo determinista con factores oficiales (SEMARNAT/RENE, CONUEE, SENER; IPCC, EPA y DEFRA como respaldo). El detalle completo está en tu memoria de cálculo.</p>`;
+                caja.dataset.listo = '1';
+            }
+            caja.classList.remove('oculto'); boton.textContent = 'Ocultar desglose';
+        } catch (err) {
+            if (err.estado === 401) cerrarSesion('Tu sesión venció. Inicia sesión de nuevo.');
+            else { caja.innerHTML = `<p class="text-sm text-red-700">${esc(err.message)}</p>`; caja.classList.remove('oculto'); }
+        } finally { boton.disabled = false; }
+    }
+
+    async function descargar(id, boton) {
+        error('ctErrorDescarga', ''); boton.disabled = true;
+        const texto = boton.textContent; boton.textContent = 'Preparando…';
+        try {
+            const r = await api('/portal/documentos/' + encodeURIComponent(id) + '/descarga');
+            window.location.href = r.url;       // enlace firmado de un solo uso (60 segundos)
+        } catch (err) {
+            if (err.estado === 401) cerrarSesion('Tu sesión venció. Inicia sesión de nuevo.');
+            else error('ctErrorDescarga', err.message);
+        } finally { boton.disabled = false; boton.textContent = texto; }
+    }
+
+    document.addEventListener('click', (e) => {
+        const d = e.target.closest('[data-descargar]');
+        if (d) { descargar(d.dataset.descargar, d); return; }
+        const g = e.target.closest('[data-desglose]');
+        if (g) verDesglose(g.dataset.desglose, g);
+    });
+    $('btnSalir').addEventListener('click', () => cerrarSesion());
+
+    // Si ya había una sesión abierta en esta pestaña, se retoma
+    if (token) cargarCuenta(); else vista('vistaLogin');
+})();
+</script>
+</body>
+</html>
