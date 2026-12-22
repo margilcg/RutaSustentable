@@ -194,6 +194,7 @@
         @media (prefers-reduced-motion: reduce) {
             #side-menu, #side-menu.open, #menu-scrim, #menu-scrim.open { transition: none; }
         }
+        section[id] { scroll-margin-top: 5.5rem; }
     </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -257,17 +258,17 @@
             <a href="https://calculadorareciclaje.org/" target="_blank" rel="noopener" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></span>Reciclaje</a>
             <a href="huella-carbono.html" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19l8-8"/></svg></span>Huella de Carbono</a>
             <a href="nosotros.html" class="side-link"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Quiénes Somos</a>
-            <a href="empresas.html" class="side-link destacado mt-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg></span>Acceso Empresas</a>
+            <a href="empresas.html" class="side-link destacado mt-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></svg></span><span>Acceso Empresas<span class="block text-[11px] text-white/60">Planes y cotizador</span></span></a>
         </nav>
 
         <div class="mt-auto pt-8">
-            <a href="empresas.html" class="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-white text-brand-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-wider hover:bg-brand-light transition-colors">
-                Portal Corporativo
+            <a href="portal.html" class="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-brand-light text-brand-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-wider hover:bg-white transition-colors">
+                Portal de clientes · Iniciar sesión
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <div class="mt-5 flex flex-col gap-1.5 text-xs text-white/65">
                 <a href="mailto:contacto@rutasustentable.com" class="hover:text-white">contacto@rutasustentable.com</a>
-                <a href="legales.html" class="hover:text-white">Privacidad y Términos</a>
+                <span class="flex gap-4"><a href="legales.html" class="hover:text-white">Privacidad</a><a href="legales.html" class="hover:text-white">Términos</a></span>
             </div>
         </div>
     </aside>
@@ -309,7 +310,7 @@
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-4">
-                    <a href="huella-carbono.html" class="group inline-flex items-center gap-3 rounded-pill bg-white text-brand-deep px-7 py-4 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-brand-light transition-all duration-300 shadow-xl">
+                    <a href="huella-carbono.html" class="group inline-flex items-center gap-3 rounded-pill bg-brand-light text-brand-deep px-7 py-4 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-white transition-all duration-300 shadow-xl">
                         <span>Usar Calculadora</span>
                         <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                     </a>
@@ -333,7 +334,7 @@
                     <!-- Card 1: Monitor de Impacto -->
                     <a href="huella-carbono.html" class="flex-1 sm:w-64 glass rounded-card p-4 flex items-center gap-4 hover:brightness-125 transition-all group">
                         <div class="w-14 h-14 rounded-xl bg-brand-light/20 border border-brand-light/30 flex items-center justify-center text-2xl shrink-0">
-                            🌍
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
                         </div>
                         <div class="min-w-0">
                             <p class="text-[11px] font-medium uppercase tracking-widest text-brand-light">Motor Auditable</p>
@@ -419,23 +420,23 @@
                 </div>
 
                 <!-- Lista Numerada Interactiva + Tarjetas -->
-                <div class="mt-12 flex flex-col gap-4">
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4">
                     
                     <!-- 01. Emisiones de Reciclaje -->
                     <a href="https://calculadorareciclaje.org/" target="_blank" class="program-row glass block py-6 sm:py-7 transition-colors px-4 sm:px-7 rounded-card inview">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="flex items-start sm:items-center gap-4 sm:gap-8">
+                        <div class="flex flex-col h-full justify-between gap-5">
+                            <div class="flex flex-col items-start gap-4">
                                 <span class="text-sm font-semibold text-brand-light w-8 shrink-0">01</span>
-                                <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-300/25 text-emerald-200 flex items-center justify-center text-2xl shrink-0">♻️</div>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-300/25 text-emerald-200 flex items-center justify-center text-2xl shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5">
                                         <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-white">Emisiones de Reciclaje</h3>
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-pill bg-emerald-400/20 border border-emerald-300/25 text-emerald-200">Activo</span>
                                     </div>
-                                    <p class="text-sm text-white/65 mt-1 font-body">Calcula el impacto ambiental mitigado, árboles equivalentes y energía ahorrada por la correcta separación de residuos (EPA WARM v16).</p>
+                                    <p class="text-sm text-white/80 mt-2 font-body">Calcula el impacto ambiental mitigado, árboles equivalentes y energía ahorrada por la correcta separación de residuos (EPA WARM v16).</p>
                                 </div>
                             </div>
-                            <div class="row-arrow w-11 h-11 rounded-pill border border-white/30 flex items-center justify-center opacity-80 transition-all duration-300 self-end sm:self-center shrink-0">
+                            <div class="row-arrow w-11 h-11 rounded-pill border border-white/30 flex items-center justify-center opacity-80 transition-all duration-300 self-end shrink-0">
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </div>
                         </div>
@@ -443,60 +444,54 @@
 
                     <!-- 02. Huella de Carbono -->
                     <a href="huella-carbono.html" class="program-row glass block py-6 sm:py-7 transition-colors px-4 sm:px-7 rounded-card inview">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="flex items-start sm:items-center gap-4 sm:gap-8">
+                        <div class="flex flex-col h-full justify-between gap-5">
+                            <div class="flex flex-col items-start gap-4">
                                 <span class="text-sm font-semibold text-brand-light w-8 shrink-0">02</span>
-                                <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-300/25 text-sky-200 flex items-center justify-center text-2xl shrink-0">👣</div>
+                                <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-300/25 text-sky-200 flex items-center justify-center text-2xl shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19l8-8"/></svg></div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5">
                                         <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-white">Huella de Carbono</h3>
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-pill bg-emerald-400/20 border border-emerald-300/25 text-emerald-200">Activo</span>
                                     </div>
-                                    <p class="text-sm text-white/65 mt-1 font-body">Mide tus emisiones mensuales con factores de la red eléctrica nacional (SEN), combustibles locales, residuos sólidos y consumo de agua en casa.</p>
+                                    <p class="text-sm text-white/80 mt-2 font-body">Mide tus emisiones mensuales con factores de la red eléctrica nacional (SEN), combustibles locales, residuos sólidos y consumo de agua en casa.</p>
                                 </div>
                             </div>
-                            <div class="row-arrow w-11 h-11 rounded-pill border border-white/30 flex items-center justify-center opacity-80 transition-all duration-300 self-end sm:self-center shrink-0">
+                            <div class="row-arrow w-11 h-11 rounded-pill border border-white/30 flex items-center justify-center opacity-80 transition-all duration-300 self-end shrink-0">
                                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                             </div>
                         </div>
                     </a>
 
                     <!-- 03. Simulador Hídrico -->
-                    <div class="glass block py-6 sm:py-7 px-4 sm:px-7 rounded-card opacity-60 cursor-not-allowed inview">
+                    <div class="glass block py-4 px-4 sm:px-5 rounded-card opacity-75 cursor-not-allowed inview">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="flex items-start sm:items-center gap-4 sm:gap-8">
+                            <div class="flex items-start sm:items-center gap-4 sm:gap-4">
                                 <span class="text-sm font-semibold text-white/40 w-8 shrink-0">03</span>
-                                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 text-white/60 flex items-center justify-center text-2xl shrink-0">💧</div>
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-white/60 flex items-center justify-center text-2xl shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg></div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5">
-                                        <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-white/80">Simulador Hídrico</h3>
+                                        <h3 class="text-lg font-medium tracking-tight text-white/80">Simulador Hídrico</h3>
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-pill bg-white/10 border border-white/15 text-white/60">Próximamente</span>
                                     </div>
                                     <p class="text-sm text-white/65 mt-1 font-body">Calcula la captación de agua de lluvia y el dimensionamiento de cisternas según datos históricos de precipitación de tu municipio.</p>
                                 </div>
                             </div>
-                            <div class="w-11 h-11 rounded-pill border border-white/15 flex items-center justify-center text-white/40 self-end sm:self-center shrink-0">
-                                🔒
-                            </div>
                         </div>
                     </div>
 
                     <!-- 04. Diagnóstico OBD2 -->
-                    <div class="glass block py-6 sm:py-7 px-4 sm:px-7 rounded-card opacity-60 cursor-not-allowed inview">
+                    <div class="glass block py-4 px-4 sm:px-5 rounded-card opacity-75 cursor-not-allowed inview">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="flex items-start sm:items-center gap-4 sm:gap-8">
+                            <div class="flex items-start sm:items-center gap-4 sm:gap-4">
                                 <span class="text-sm font-semibold text-white/40 w-8 shrink-0">04</span>
-                                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 text-white/60 flex items-center justify-center text-2xl shrink-0">⚙️</div>
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-white/60 flex items-center justify-center text-2xl shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg></div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2.5">
-                                        <h3 class="text-2xl sm:text-3xl font-medium tracking-tight text-white/80">Diagnóstico OBD2</h3>
+                                        <h3 class="text-lg font-medium tracking-tight text-white/80">Diagnóstico OBD2</h3>
                                         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-pill bg-white/10 border border-white/15 text-white/60">Próximamente</span>
                                     </div>
                                     <p class="text-sm text-white/65 mt-1 font-body">Traductor ciudadano de códigos de falla automotriz para mantenimiento preventivo vehicular y control de emisiones en flotillas.</p>
                                 </div>
-                            </div>
-                            <div class="w-11 h-11 rounded-pill border border-white/15 flex items-center justify-center text-white/40 self-end sm:self-center shrink-0">
-                                🔒
                             </div>
                         </div>
                     </div>
@@ -526,12 +521,12 @@
                 </div>
 
                 <!-- 3 Tarjetas de Pilares con Hover Lift -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <article class="glass rounded-card p-7 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300 inview">
+                <div class="grid grid-cols-1 md:grid-cols-3 border-t border-white/15">
+                    <article class="flex flex-col justify-between py-7 md:px-7 md:first:pl-0 border-b md:border-b-0 md:border-l md:first:border-l-0 border-white/15 inview">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-400/15 border border-emerald-300/25 text-emerald-200 flex items-center justify-center text-2xl mb-6">📊</div>
+                            <div class="text-emerald-200 mb-4"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V6M17 17v-9"/></svg></div>
                             <h3 class="text-xl font-semibold text-white mb-3">Factores Localizados</h3>
-                            <p class="text-sm text-white/70 leading-relaxed font-body">
+                            <p class="text-sm text-white/80 leading-relaxed font-body">
                                 Calculamos la huella eléctrica y de hidrocarburos utilizando los factores de emisión del Sistema Eléctrico Nacional (SEN) y RENE actualizados, asegurando precisión territorial.
                             </p>
                         </div>
@@ -540,11 +535,11 @@
                         </div>
                     </article>
 
-                    <article class="glass rounded-card p-7 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300 inview">
+                    <article class="flex flex-col justify-between py-7 md:px-7 md:first:pl-0 border-b md:border-b-0 md:border-l md:first:border-l-0 border-white/15 inview">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-300/25 text-sky-200 flex items-center justify-center text-2xl mb-6">🔒</div>
+                            <div class="text-sky-200 mb-4"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
                             <h3 class="text-xl font-semibold text-white mb-3">Privacidad por Diseño</h3>
-                            <p class="text-sm text-white/70 leading-relaxed font-body">
+                            <p class="text-sm text-white/80 leading-relaxed font-body">
                                 No recolectamos, vendemos ni almacenamos tu información personal en las calculadoras públicas. Todos los cálculos matemáticos se ejecutan de manera anónima y local en tu navegador.
                             </p>
                         </div>
@@ -553,11 +548,11 @@
                         </div>
                     </article>
 
-                    <article class="glass rounded-card p-7 flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300 inview">
+                    <article class="flex flex-col justify-between py-7 md:px-7 md:first:pl-0 border-b md:border-b-0 md:border-l md:first:border-l-0 border-white/15 inview">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-teal-400/15 border border-teal-300/25 text-teal-200 flex items-center justify-center text-2xl mb-6">⚖️</div>
+                            <div class="text-teal-200 mb-4"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
                             <h3 class="text-xl font-semibold text-white mb-3">Base Científica</h3>
-                            <p class="text-sm text-white/70 leading-relaxed font-body">
+                            <p class="text-sm text-white/80 leading-relaxed font-body">
                                 Nuestros modelos analíticos siguen las directrices del Panel Intergubernamental del Cambio Climático (IPCC), EPA WARM v16 y el Diagnóstico Básico de Residuos (DBGIR 2026).
                             </p>
                         </div>
@@ -598,7 +593,7 @@
                     <div class="glass rounded-card p-5 sm:p-6 inview">
                         <dt class="sr-only">Fuentes Oficiales</dt>
                         <dd class="text-5xl sm:text-6xl font-medium tracking-tight text-brand-light">5+</dd>
-                        <dd class="text-xs sm:text-sm text-white/70 mt-2">SEMARNAT • CONAGUA • CFE • CONUEE • IPCC</dd>
+                        <dd class="text-xs sm:text-sm text-white/70 mt-2">Fuentes y marcos oficiales: SEMARNAT • CONAGUA • CFE • CONUEE • IPCC</dd>
                     </div>
                     <div class="glass rounded-card p-5 sm:p-6 inview">
                         <dt class="sr-only">Actualización</dt>
@@ -610,7 +605,7 @@
         </section>
 
         <!-- 6. FOOTER EDITORIAL (ESTILO BASELINE) -->
-        <footer class="relative isolate overflow-hidden rounded-card-lg bg-[#07161a] text-white mt-3 py-12 sm:py-16 px-5 sm:px-10">
+        <footer class="relative isolate overflow-hidden rounded-card-lg bg-[#07161a] text-white mt-3 py-12 sm:py-16 px-5 sm:px-10" style="padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))">
             <div class="orb w-[26rem] h-[26rem] bg-emerald-400/25 -top-24 -left-20"></div>
             <div class="orb w-[26rem] h-[26rem] bg-sky-500/20 top-10 -right-20"></div>
             <div class="max-w-7xl mx-auto">
@@ -626,7 +621,7 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-3">
-                        <a href="empresas.html" class="inline-flex items-center gap-2 rounded-pill bg-white text-brand-deep px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-brand-light transition-colors">
+                        <a href="empresas.html" class="inline-flex items-center gap-2 rounded-pill bg-brand-light text-brand-deep px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-white transition-colors">
                             <span>Acceso Empresas</span>
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>

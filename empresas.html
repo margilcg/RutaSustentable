@@ -177,6 +177,29 @@
         }
         .side-link.activo { background: rgba(255,255,255,.12); color: #fff; }
         @media (max-width: 639px) { #top-bar:has(#btn-instalar:not(.hidden)) .wordmark { display: none; } }
+
+        /* Secciones y anclas libres de la barra fija */
+        section[id], #plantillas, .ancla { scroll-margin-top: 5.5rem; }
+        /* Tabla comparativa: primera columna fija en celular */
+        @media (max-width: 639px) {
+            #matriz th:first-child, #matriz td:first-child { position: sticky; left: 0; z-index: 1; width: 8rem; min-width: 8rem; box-shadow: 8px 0 8px -8px rgba(0,0,0,.25); }
+            #matriz { min-width: 27rem; }
+            #matriz th:first-child { background: #0b2228; }
+            #matriz tbody td:first-child { background: #fff; }
+        }
+        /* Pasos 01-03 como secuencia */
+        .pasos > article { position: relative; }
+        .pasos > article::before, .pasos > article:not(:last-child)::after { content: ''; position: absolute; background: #059669; }
+        .pasos > article::before { width: .75rem; height: .75rem; border-radius: 9999px; }
+        @media (max-width: 767px) {
+            .pasos > article { margin-left: 1.5rem; }
+            .pasos > article::before { left: -1.5rem; top: 1.5rem; }
+            .pasos > article:not(:last-child)::after { left: -1.16rem; top: 2.25rem; bottom: -2.25rem; width: 1px; }
+        }
+        @media (min-width: 768px) {
+            .pasos > article::before { left: 1.5rem; top: -1.25rem; }
+            .pasos > article:not(:last-child)::after { left: 2.25rem; right: -3rem; top: -.9rem; height: 1px; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -238,13 +261,13 @@
         </nav>
 
         <div class="mt-auto pt-8">
-            <a href="onboarding.html" class="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-white text-brand-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-wider hover:bg-brand-light transition-colors">
+            <a href="onboarding.html" class="inline-flex w-full items-center justify-center gap-2 rounded-pill bg-brand-light text-brand-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-wider hover:bg-white transition-colors">
                 Iniciar Proyecto
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <div class="mt-5 flex flex-col gap-1.5 text-xs text-white/65">
                 <a href="mailto:contacto@rutasustentable.com" class="hover:text-white">contacto@rutasustentable.com</a>
-                <a href="legales.html" class="hover:text-white">Privacidad y Términos</a>
+                <span class="flex gap-4"><a href="legales.html" class="hover:text-white">Privacidad</a><a href="legales.html" class="hover:text-white">Términos</a></span>
             </div>
         </div>
     </aside>
@@ -262,7 +285,7 @@
             </div>
 
             <!-- Espacio para la barra flotante -->
-            <div class="h-14 sm:h-16" aria-hidden="true"></div>
+            <div class="h-16" aria-hidden="true"></div>
 
             <!-- Cuerpo del Hero: Titular Editorial (Izquierda) + Cotizador B2B Glass (Derecha) -->
             <div class="my-auto py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
@@ -290,7 +313,7 @@
                         <a href="#guia-sectores" class="inline-flex items-center gap-2 rounded-pill bg-white/10 hover:bg-brand-light hover:text-brand-deep border border-white/20 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg> Explorar Guía de Datos por Sector ↓
                         </a>
-                        <a href="plantillas/Plantilla_Maestra_General_RutaSustentable.xlsx" download class="inline-flex items-center gap-2 rounded-pill bg-black/30 hover:bg-white/15 border border-white/15 px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-white/90 transition-all">
+                        <a href="plantillas/Plantilla_Maestra_General_RutaSustentable.xlsx" download class="inline-flex items-center gap-2 px-1 py-2.5 text-xs font-medium text-white/80 underline underline-offset-4 decoration-white/30 hover:text-brand-light transition-colors">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Descargar Plantilla Maestra (.xlsx)
                         </a>
                     </div>
@@ -320,16 +343,16 @@
                                 </label>
                                 <select id="tipo-servicio" onchange="calcularCotizacion()" class="w-full bg-brand-deep/90 border border-white/20 rounded-xl px-4 py-3.5 text-sm text-white font-medium focus:outline-none focus:border-brand-light transition-all cursor-pointer">
                                     <optgroup label="Cálculo + informe">
-                                        <option value="basico">Paquete 1 · Inventario Operativo Base (Alcance 1 y 2)</option>
-                                        <option value="integral" selected>Paquete 2 · Inventario Integral Corporativo (Alcance 1, 2 y 3)</option>
+                                        <option value="basico">Paquete 1 · Base (Alc. 1 y 2)</option>
+                                        <option value="integral" selected>Paquete 2 · Integral (Alc. 1-3)</option>
                                     </optgroup>
                                     <optgroup label="Solo cálculo">
-                                        <option value="calculo1">Solo cálculo · Alcances 1 y 2</option>
-                                        <option value="calculo2">Solo cálculo · Alcances 1, 2 y 3</option>
+                                        <option value="calculo1">Solo cálculo · Alc. 1 y 2</option>
+                                        <option value="calculo2">Solo cálculo · Alc. 1-3</option>
                                     </optgroup>
                                     <optgroup label="Revisión técnica de un inventario ya elaborado">
-                                        <option value="revision1">Revisión técnica · Alcances 1 y 2</option>
-                                        <option value="revision2">Revisión técnica · Alcances 1, 2 y 3</option>
+                                        <option value="revision1">Revisión técnica · Alc. 1 y 2</option>
+                                        <option value="revision2">Revisión técnica · Alc. 1-3</option>
                                     </optgroup>
                                     <optgroup label="Asesoría">
                                         <option value="asesoria1">Asesoría · Sesión de 2 horas</option>
@@ -337,7 +360,7 @@
                                         <option value="asesoria5">Asesoría · Bloque de 5 jornadas</option>
                                     </optgroup>
                                     <optgroup label="A medida">
-                                        <option value="coa">Cédula de Operación Anual (COA) o a Medida</option>
+                                        <option value="coa">COA o proyecto a medida</option>
                                     </optgroup>
                                 </select>
                             </div>
@@ -369,7 +392,7 @@
 
                             <!-- Resultado de Cotización -->
                             <div class="border-t border-white/15 pt-5 mt-auto">
-                                <p class="text-[11px] text-white/65 font-semibold uppercase tracking-[0.2em] mb-1">Inversión Estimada</p>
+                                <p class="text-[11px] text-white/80 font-semibold uppercase tracking-[0.2em] mb-1">Inversión Estimada</p>
                                 <div id="precio-display" class="text-3xl sm:text-4xl font-semibold text-white tracking-tight mb-3">
                                     $90,000 MXN <span class="text-xs text-brand-light font-normal uppercase tracking-wider">+ IVA</span>
                                 </div>
@@ -379,7 +402,7 @@
                                     <span id="btn-continuar-texto">Aceptar y Comenzar Proyecto</span>
                                     <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                                 </a>
-                                <p id="texto-pago" class="text-[11px] text-center text-white/60 mt-3 font-body">
+                                <p id="texto-pago" class="text-[11px] text-center text-white/80 mt-3 font-body">
                                     Pago: 50% de anticipo y 50% contra entrega. Soportamos SPEI o inicio con Orden de Compra (OC).
                                 </p>
                             </div>
@@ -410,8 +433,10 @@
                     Tarifas pensadas para propiedades o instalaciones de operación media a grande: hoteles, resorts, plantas industriales, centros de distribución y corporativos. Todos los montos están en pesos mexicanos más IVA. Hay cuatro líneas: <strong class="text-brand-ink">cálculo + informe</strong>, <strong class="text-brand-ink">solo cálculo</strong> (para quien únicamente necesita los números), <strong class="text-brand-ink">revisión técnica</strong> de un inventario que ya tienes y <strong class="text-brand-ink">asesoría</strong> por horas.
                 </p>
 
+                <nav class="mt-5 flex flex-wrap gap-2" aria-label="Ir a una línea de servicio"><a href="#linea-informe" class="rounded-pill border border-slate-300 bg-white hover:border-brand-primary hover:text-brand-primary px-4 py-2 text-xs font-semibold text-brand-ink transition-colors">Cálculo + informe</a><a href="#linea-calculo" class="rounded-pill border border-slate-300 bg-white hover:border-brand-primary hover:text-brand-primary px-4 py-2 text-xs font-semibold text-brand-ink transition-colors">Solo cálculo</a><a href="#linea-revision" class="rounded-pill border border-slate-300 bg-white hover:border-brand-primary hover:text-brand-primary px-4 py-2 text-xs font-semibold text-brand-ink transition-colors">Revisión técnica</a><a href="#linea-asesoria" class="rounded-pill border border-slate-300 bg-white hover:border-brand-primary hover:text-brand-primary px-4 py-2 text-xs font-semibold text-brand-ink transition-colors">Asesoría</a><a href="#comparativa" class="rounded-pill border border-slate-300 bg-white hover:border-brand-primary hover:text-brand-primary px-4 py-2 text-xs font-semibold text-brand-ink transition-colors">Comparar paquetes</a></nav>
+
                 <!-- Tarjetas de paquetes -->
-                <p class="mt-8 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 1 · Cálculo + informe técnico firmado</p>
+                <p id="linea-informe" class="ancla mt-8 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 1 · Cálculo + informe técnico firmado</p>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-3">
                     <article class="rounded-card bg-brand-surface p-6 border border-slate-200/80 flex flex-col">
                         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Paquete 1</span>
@@ -458,14 +483,16 @@
                         <p class="text-xs text-brand-soft font-body mt-1">Entrega: 7 días hábiles por sitio*</p>
                         <ul class="mt-5 space-y-2 text-xs sm:text-sm text-brand-ink font-body leading-snug flex-1">
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Mismo estándar integral del Paquete 2 por cada sitio</span></li>
-                            <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Se cobra a partir de la 2.ª propiedad o planta</span></li>
+                            <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Requiere el Paquete 2 en la 1.ª propiedad; se cobra a partir de la 2.ª propiedad o planta</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Informe y memoria de cálculo por sitio</span></li>
                             <li class="flex gap-2"><span class="text-brand-primary font-bold shrink-0">✓</span><span>Ideal para grupos hoteleros y corporativos multi-sitio</span></li>
                         </ul>
                     </article>
                 </div>
 
-                <p class="mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 2 · Solo cálculo</p>
+                <p class="mt-3 text-[11px] text-brand-soft font-body">*Días hábiles a partir de la recepción completa y validada de la información.</p>
+
+                <p id="linea-calculo" class="ancla mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 2 · Solo cálculo</p>
                 <p class="mt-2 text-xs sm:text-sm text-brand-soft font-body leading-relaxed max-w-4xl">Para quienes solo necesitan el cálculo de sus emisiones. Incluye la memoria de cálculo y no incluye informe técnico firmado, recomendaciones, hoja de ruta ni llamadas. Pago del 100% por adelantado. Si más adelante contratas el Paquete 1 o el 2 dentro de los 60 días posteriores a la entrega, te descontamos lo que ya pagaste.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
                     <article class="rounded-card bg-brand-surface p-6 border border-slate-200/80 flex flex-col">
@@ -498,7 +525,7 @@
                     </article>
                 </div>
 
-                <p class="mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 3 · Revisión técnica de un inventario ya elaborado</p>
+                <p id="linea-revision" class="ancla mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 3 · Revisión técnica de un inventario ya elaborado</p>
                 <p class="mt-2 text-xs sm:text-sm text-brand-soft font-body leading-relaxed max-w-4xl">Para empresas que ya tienen un inventario de GEI y quieren saber si es sólido antes de reportarlo o de contratar una verificación independiente. Revisamos inventarios elaborados por tu equipo o por otra consultora; no revisamos inventarios elaborados por Ruta Sustentable, para conservar la independencia. Es una revisión técnica: no es una auditoría ni un dictamen de verificación. Pago del 100% por adelantado. Si después contratas el Paquete 1 o el 2 dentro de los 60 días posteriores a la entrega, te descontamos lo que ya pagaste.</p>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
                     <article class="rounded-card bg-brand-surface p-6 border border-slate-200/80 flex flex-col">
@@ -534,7 +561,7 @@
                     </article>
                 </div>
 
-                <p class="mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 4 · Asesoría</p>
+                <p id="linea-asesoria" class="ancla mt-10 text-xs font-bold uppercase tracking-widest text-brand-primary">Línea 4 · Asesoría</p>
                 <p class="mt-2 text-xs sm:text-sm text-brand-soft font-body leading-relaxed max-w-4xl">Horas de consultoría con el especialista que firma tus inventarios. Se pagan por adelantado y se agendan por video dentro de los 90 días posteriores al pago; las horas no usadas en ese plazo vencen, y puedes reprogramar con 48 horas de anticipación. No incluye elaborar inventarios (se cotizan por separado), reportes regulatorios ante SEMARNAT (RENE o COA) ni asesoría legal o fiscal.</p>
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-4">
                     <article class="rounded-card bg-brand-surface p-6 border border-slate-200/80 flex flex-col">
@@ -591,7 +618,7 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Continuidad · Año 2 en adelante</span>
                         <h3 class="text-base font-semibold text-brand-ink mt-1">Actualización anual del inventario</h3>
                         <p class="text-xs sm:text-sm text-brand-soft font-body leading-relaxed mt-1">Renovación del inventario sobre un año base ya estructurado, con tarifa preferencial: 20% menos que el año 1. Entrega: 3 días hábiles (Base) o 5 días hábiles (Integral).</p>
-                        <p class="mt-3 text-xl font-semibold text-brand-ink">$40,000 <span class="text-xs font-medium uppercase tracking-wider text-brand-soft">Base</span> <span class="text-brand-soft">·</span> $72,000 <span class="text-xs font-medium uppercase tracking-wider text-brand-soft">Integral</span></p>
+                        <p class="mt-3 text-xl font-semibold text-brand-ink">$40,000 <span class="text-xs font-medium uppercase tracking-wider text-brand-soft">Base</span> <span class="text-brand-soft">·</span> $72,000 <span class="text-xs font-medium uppercase tracking-wider text-brand-soft">Integral</span> <span class="text-xs font-medium uppercase tracking-wider text-brand-soft">MXN + IVA</span></p>
                     </article>
                 </div>
 
@@ -610,10 +637,11 @@
                 </div>
 
                 <!-- Matriz comparativa -->
-                <div class="mt-10">
+                <div id="comparativa" class="ancla mt-10">
                     <h3 class="text-lg sm:text-xl font-medium tracking-tight text-brand-ink">Qué incluye cada paquete de cálculo + informe</h3>
+                    <p class="mt-2 text-xs text-brand-soft font-body sm:hidden">Desliza para comparar →</p>
                     <div class="mt-4 overflow-x-auto rounded-card border border-slate-200/80">
-                        <table class="w-full min-w-[34rem] text-left">
+                        <table id="matriz" class="w-full min-w-[34rem] text-left">
                             <thead class="bg-brand-deep text-white text-[11px] sm:text-xs uppercase tracking-wider">
                                 <tr>
                                     <th class="py-3.5 pl-4 pr-3 font-semibold">Componente técnico / entregable</th>
@@ -738,24 +766,26 @@
                         <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-brand-soft font-body leading-relaxed">
                             <li><strong class="text-brand-ink">Pago:</strong> 50% de anticipo a la aceptación de la propuesta y 50% contra entrega del informe técnico ejecutivo y la memoria de cálculo. En Solo cálculo, Revisión técnica y Asesoría, el pago es del 100% por adelantado.</li>
                             <li><strong class="text-brand-ink">Facturación:</strong> CFDI 4.0 por servicios de consultoría en medio ambiente. Precios en MXN más IVA; aplican las retenciones fiscales vigentes cuando se factura a Persona Moral.</li>
-                            <li><strong class="text-brand-ink">Portal de clientes:</strong> al entregar tu proyecto te damos acceso a un portal con usuario y contraseña propios, donde consultas tu cálculo y descargas tus documentos durante 12 meses desde la entrega final. Después de ese plazo los archivos se eliminan.</li>
+                            <li><strong class="text-brand-ink">Portal de clientes:</strong> al entregar tu proyecto te damos acceso a un portal con usuario y contraseña propios, donde consultas tu cálculo y descargas tus documentos durante 12 meses desde la entrega final. Después de ese plazo <strong class="text-brand-ink">los archivos se eliminan.</strong></li>
                             <li><strong class="text-brand-ink">Confidencialidad:</strong> tu información operativa se resguarda bajo Acuerdo de Confidencialidad (NDA) y se usa solo para elaborar el inventario.</li>
                         </ul>
                     </div>
                     <div class="rounded-card bg-brand-surface p-6 border border-slate-200/70">
                         <h3 class="text-base font-semibold text-brand-ink">Alcance del entregable</h3>
-                        <p class="mt-3 text-xs sm:text-sm text-brand-soft font-body leading-relaxed">
-                            Recibes un informe técnico de inventario de emisiones de GEI y su memoria de cálculo, elaborados bajo el GHG Protocol con la información operativa que entregas. El expediente respalda reportes corporativos, certificaciones ambientales o una eventual verificación independiente por un Organismo de Verificación y Validación (OVV) acreditado ante la EMA/SEMARNAT; <strong class="text-brand-ink">no sustituye un dictamen de verificación emitido por un OVV</strong>. Los paquetes de Solo cálculo entregan únicamente la memoria de cálculo en Excel, sin informe técnico firmado, y no equivalen al reporte regulatorio ante SEMARNAT (RENE o COA). La Revisión técnica entrega un informe de hallazgos y recomendaciones sobre un inventario ajeno; <strong class="text-brand-ink">no es una auditoría, no emite una opinión de aseguramiento y no sustituye una verificación</strong>, y la calidad del resultado depende de los datos de respaldo que nos entregues.
-                        </p>
+                        <ul class="mt-3 space-y-2.5 list-disc pl-4 text-xs sm:text-sm text-brand-soft font-body leading-relaxed">
+                            <li>Recibes un informe técnico de inventario de emisiones de GEI y su memoria de cálculo, elaborados bajo el GHG Protocol con la información operativa que entregas. El expediente respalda reportes corporativos, certificaciones ambientales o una eventual verificación independiente por un Organismo de Verificación y Validación (OVV) acreditado ante la EMA/SEMARNAT; <strong class="text-brand-ink">no sustituye un dictamen de verificación emitido por un OVV</strong>.</li>
+                            <li>Los paquetes de Solo cálculo entregan únicamente la memoria de cálculo en Excel, sin informe técnico firmado, y no equivalen al reporte regulatorio ante SEMARNAT (RENE o COA).</li>
+                            <li>La Revisión técnica entrega un informe de hallazgos y recomendaciones sobre un inventario ajeno; <strong class="text-brand-ink">no es una auditoría, no emite una opinión de aseguramiento y no sustituye una verificación</strong>, y la calidad del resultado depende de los datos de respaldo que nos entregues.</li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#cotizador" class="inline-flex items-center gap-2 rounded-pill bg-brand-deep hover:bg-brand-primary text-white text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors">
+                    <a href="#cotizador" class="inline-flex items-center gap-2 rounded-pill border border-slate-300 hover:border-brand-deep text-brand-ink text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors">
                         <span>Calcular mi inversión</span>
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
                     </a>
-                    <a href="onboarding.html" class="inline-flex items-center gap-2 rounded-pill border border-slate-300 hover:border-brand-deep text-brand-ink text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors">
+                    <a href="onboarding.html" class="inline-flex items-center gap-2 rounded-pill bg-brand-light hover:bg-brand-deep hover:text-white text-brand-deep text-xs font-semibold uppercase tracking-wider px-5 py-3 transition-colors">
                         <span>Iniciar Onboarding</span>
                     </a>
                 </div>
@@ -786,7 +816,7 @@
                 <div id="plantillas" class="mt-6 bg-white border border-slate-200/90 rounded-card p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
                     <div class="flex items-start gap-4">
                         <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl shrink-0">
-                            💡
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg>
                         </div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -803,7 +833,7 @@
                         </div>
                     </div>
                     <a href="plantillas/Plantilla_Maestra_General_RutaSustentable.xlsx" download class="shrink-0 inline-flex items-center gap-2.5 rounded-pill bg-brand-deep hover:bg-brand-primary text-white text-xs font-semibold uppercase tracking-wider px-5 py-3.5 transition-all shadow-sm">
-                        <span>📥</span>
+                        <span><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
                         <span>Plantilla General Multigiro</span>
                     </a>
                 </div>
@@ -813,7 +843,7 @@
                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-soft mb-3">
                         Selecciona el giro principal de tu organización para desplegar su lista de requerimientos:
                     </p>
-                    <div id="contenedor-botones-sector" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div id="contenedor-botones-sector" class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3">
                         <!-- Generado dinámicamente por JS -->
                     </div>
                 </div>
@@ -825,7 +855,7 @@
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 mb-6 border-b border-slate-200">
                         <div class="flex items-start gap-4">
                             <div id="sector-icono" class="w-14 h-14 rounded-2xl bg-brand-surface border border-slate-200 flex items-center justify-center text-3xl shrink-0">
-                                🏭
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4l2 16H3z"/><path d="M7 18h2M12 18h2"/></svg>
                             </div>
                             <div>
                                 <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary">Perfil Operativo del Sector</span>
@@ -838,7 +868,7 @@
 
                         <div class="flex flex-wrap items-center gap-3">
                             <a id="btn-descargar-plantilla" href="#" download class="inline-flex items-center gap-2.5 rounded-pill bg-brand-primary hover:bg-brand-deep text-white font-semibold uppercase tracking-wider text-xs px-6 py-4 transition-all shadow-md">
-                                <span>📊</span>
+                                <span><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V6M17 17v-9"/></svg></span>
                                 <span id="texto-btn-plantilla">Descargar Plantilla del Sector (.xlsx)</span>
                             </a>
                         </div>
@@ -853,7 +883,7 @@
                                 <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-pill bg-brand-deep text-brand-light">
                                     Alcance 1 • Directas
                                 </span>
-                                <span class="text-xl">🔥</span>
+                                <span class="text-xl"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-4 0-6 2-9.500z"/></svg></span>
                             </div>
                             <h4 class="text-base font-semibold text-brand-ink mb-3">Combustión Fija, Móvil y Fugas</h4>
                             <ul id="lista-alcance-1" class="text-xs sm:text-sm text-slate-700 font-body space-y-2.5 list-disc list-inside flex-grow"></ul>
@@ -865,7 +895,7 @@
                                 <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-pill bg-brand-deep text-yellow-300">
                                     Alcance 2 • Energía
                                 </span>
-                                <span class="text-xl">⚡</span>
+                                <span class="text-xl"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span>
                             </div>
                             <h4 class="text-base font-semibold text-brand-ink mb-3">Electricidad y Energía Térmica</h4>
                             <ul id="lista-alcance-2" class="text-xs sm:text-sm text-slate-700 font-body space-y-2.5 list-disc list-inside flex-grow"></ul>
@@ -877,7 +907,7 @@
                                 <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-pill bg-brand-deep text-sky-300">
                                     Alcance 3 + Circularidad
                                 </span>
-                                <span class="text-xl">♻️</span>
+                                <span class="text-xl"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg></span>
                             </div>
                             <h4 class="text-base font-semibold text-brand-ink mb-3">Cadena de Valor, Viajes y Residuos</h4>
                             <ul id="lista-alcance-3" class="text-xs sm:text-sm text-slate-700 font-body space-y-2.5 list-disc list-inside flex-grow"></ul>
@@ -925,7 +955,7 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="pasos grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
                     <article class="rounded-card bg-brand-surface p-6 border border-slate-200/70">
                         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary">Paso 01 • Registro</span>
                         <h3 class="text-lg font-semibold text-brand-ink mt-2 mb-2">Alta Administrativa y OC</h3>
@@ -1145,7 +1175,7 @@
         // ==========================================
         const datosSectores = {
             manufactura: {
-                icono: "🏭",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V5h4l2 16H3z"/><path d="M7 18h2M12 18h2"/></svg>`,
                 nombreCorto: "Manufactura",
                 subtituloBtn: "Plantas e industria",
                 titulo: "Manufactura e Industria General",
@@ -1174,7 +1204,7 @@
                 ]
             },
             automotriz: {
-                icono: "🚗",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4H4z"/><path d="M4 12h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
                 nombreCorto: "Automotriz",
                 subtituloBtn: "OEM y Autopartes Tier 1/2",
                 titulo: "Sector Automotriz y Autopartes (Tier 1 / Tier 2)",
@@ -1203,7 +1233,7 @@
                 ]
             },
             transporte_terrestre: {
-                icono: "🚛",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>`,
                 nombreCorto: "Transporte Terrestre",
                 subtituloBtn: "Flotillas y Carga Pesada",
                 titulo: "Transporte de Carga Terrestre y Logística",
@@ -1232,7 +1262,7 @@
                 ]
             },
             transporte_aereo: {
-                icono: "✈️",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l7 3 3 7 8-17z"/><path d="M10 14l5-5"/></svg>`,
                 nombreCorto: "Carga Aérea",
                 subtituloBtn: "Aerolíneas y Forwarders",
                 titulo: "Transporte de Carga Aérea y Freight Forwarders",
@@ -1260,7 +1290,7 @@
                 ]
             },
             hotelero: {
-                icono: "🏨",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5h10v16M14 10h6v11M3 21h18"/><path d="M8 9h2M8 13h2M8 17h2M17 14h1M17 17h1"/></svg>`,
                 nombreCorto: "Hotelería",
                 subtituloBtn: "Hoteles y Hospitalidad",
                 titulo: "Sector Hotelero, Resorts y Hospitalidad",
@@ -1290,7 +1320,7 @@
                 ]
             },
             residuos: {
-                icono: "♻️",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 4"/><path d="M20 20v-4h-4"/></svg>`,
                 nombreCorto: "Residuos y Reciclaje",
                 subtituloBtn: "Recolectores y Acopiadores",
                 titulo: "Gestión de Residuos, Acopio y Reciclaje",
@@ -1317,7 +1347,7 @@
                 ]
             },
             servicios_operativos: {
-                icono: "🛠️",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-3-3 2.500-2.500z"/></svg>`,
                 nombreCorto: "Servicios Operativos",
                 subtituloBtn: "Limpieza, Seguridad, Facility",
                 titulo: "Servicios Operativos, Facility Management y Seguridad",
@@ -1344,7 +1374,7 @@
                 ]
             },
             servicios_digitales: {
-                icono: "💻",
+                icono: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></svg>`,
                 nombreCorto: "Servicios Digitales y TI",
                 subtituloBtn: "Software, Consultoría, Oficinas",
                 titulo: "Servicios Digitales, TI, Consultoría y Corporativos",
@@ -1364,9 +1394,9 @@
                     "Residuos de oficina y electrónicos (e-waste reciclado, papel/cartón, RSU) y consumo de agua potable (m³)."
                 ],
                 documentos: [
-                    { area: "Recursos Humanos / People", doc: "Número de colaboradores en esquema remoto/híbrido (horas anuales de Home Office) y encuesta o estimación de traslado a oficina." },
-                    { area: "Administración / Travel", doc: "Reporte anual de agencia de viajes o viáticos: vuelos realizados (origen-destino o pax-km), noches de hotel por país y recibos de Uber/Taxi." },
-                    { area: "Facility / Oficina", doc: "Recibos de CFE (kWh), agua potable (m³) y bitácora de mantenimiento de aires acondicionados de la oficina." },
+                    { area: "Recursos Humanos", doc: "Número de colaboradores en esquema remoto/híbrido (horas anuales de Home Office) y encuesta o estimación de traslado a oficina." },
+                    { area: "Administración / Viajes", doc: "Reporte anual de agencia de viajes o viáticos: vuelos realizados (origen-destino o pax-km), noches de hotel por país y recibos de Uber/Taxi." },
+                    { area: "Servicios generales / Oficina", doc: "Recibos de CFE (kWh), agua potable (m³) y bitácora de mantenimiento de aires acondicionados de la oficina." },
                     { area: "TI / Soporte Técnico", doc: "Manifiestos o certificados de acopio y reciclaje de residuos electrónicos (laptops, monitores, cableado en kg)." }
                 ]
             }
@@ -1387,9 +1417,9 @@
                 btn.className = 'sector-btn text-left p-3.5 rounded-card border border-slate-200/90 bg-white hover:border-brand-primary transition-all flex items-center gap-3';
                 btn.innerHTML = `
                     <span class="sector-icon-box w-10 h-10 rounded-xl bg-brand-surface border border-slate-200 flex items-center justify-center text-xl shrink-0 transition-colors">${s.icono}</span>
-                    <div class="overflow-hidden">
-                        <p class="font-semibold text-xs sm:text-sm truncate">${s.nombreCorto}</p>
-                        <p class="sector-sub text-[11px] text-brand-soft truncate transition-colors">${s.subtituloBtn}</p>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-xs sm:text-sm leading-snug">${s.nombreCorto}</p>
+                        <p class="sector-sub text-[11px] text-slate-600 leading-snug transition-colors">${s.subtituloBtn}</p>
                     </div>
                 `;
                 contenedorBotones.appendChild(btn);
@@ -1406,7 +1436,7 @@
             const btnActivo = document.getElementById('btn-sector-' + clave);
             if (btnActivo) btnActivo.classList.add('active');
 
-            document.getElementById('sector-icono').textContent = s.icono;
+            document.getElementById('sector-icono').innerHTML = s.icono;
             document.getElementById('sector-titulo').textContent = s.titulo;
             document.getElementById('sector-enfoque').textContent = s.enfoque;
 
