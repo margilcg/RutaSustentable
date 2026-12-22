@@ -79,8 +79,8 @@
         
         .inview {
             opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .inview.is-visible {
             opacity: 1;
@@ -200,6 +200,7 @@
             .pasos > article::before { left: 1.5rem; top: -1.25rem; }
             .pasos > article:not(:last-child)::after { left: 2.25rem; right: -3rem; top: -.9rem; height: 1px; }
         }
+        @media (prefers-reduced-motion: reduce) { .inview { opacity: 1; transform: none; transition: none; } }
     </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -417,7 +418,7 @@
         <div class="max-w-7xl mx-auto space-y-4 mt-4">
 
             <!-- MÓDULO #01: PAQUETES Y TARIFAS -->
-            <section id="paquetes" class="scroll-mt-6 rounded-card-lg bg-white p-6 sm:p-10 border border-slate-200/80 shadow-sm inview">
+            <section id="paquetes" class="scroll-mt-6 rounded-card-lg bg-white p-6 sm:p-10 border border-slate-200/80 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-200">
                     <div class="flex items-center gap-3.5">
                         <span class="rounded-xl bg-brand-deep text-brand-light px-3.5 py-2 text-lg font-semibold shrink-0">#01</span>
@@ -792,7 +793,7 @@
             </section>
 
             <!-- MÓDULO #02: GUÍA INTERACTIVA DE DATOS Y PLANTILLAS POR SECTOR -->
-            <section id="guia-sectores" class="scroll-mt-6 rounded-card-lg bg-brand-surface p-5 sm:p-10 border border-slate-200/80 inview">
+            <section id="guia-sectores" class="scroll-mt-6 rounded-card-lg bg-brand-surface p-5 sm:p-10 border border-slate-200/80">
                 
                 <!-- Cabecera de Módulo Estilo Baseline -->
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-300/80">
@@ -938,7 +939,7 @@
             </section>
 
             <!-- MÓDULO #03: FLUJO DE TRABAJO CORPORATIVO EN 3 PASOS -->
-            <section id="proceso" class="rounded-card-lg bg-white p-6 sm:p-10 border border-slate-200/80 shadow-sm inview">
+            <section id="proceso" class="rounded-card-lg bg-white p-6 sm:p-10 border border-slate-200/80 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-200">
                     <div class="flex items-center gap-3.5">
                         <span class="rounded-xl bg-brand-deep text-white px-3.5 py-2 text-lg font-semibold">#03</span>
@@ -1559,9 +1560,17 @@
             links.forEach(a => { const el = document.getElementById(a.dataset.sec); if (el) secObs.observe(el); });
         })();
 
+        // Las secciones son muy largas: se anima cada bloque o tarjeta por separado, no la sección completa
+        document.querySelectorAll('#paquetes > *, #guia-sectores > *, #proceso > *').forEach(bloque => {
+            const piezas = bloque.classList.contains('grid') ? [...bloque.children] : [bloque];
+            piezas.forEach((pieza, i) => {
+                pieza.classList.add('inview');
+                if (i) pieza.style.transitionDelay = (i * 80) + 'ms';
+            });
+        });
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
-        }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
         document.querySelectorAll('.inview').forEach(el => observer.observe(el));
 
         window.addEventListener('DOMContentLoaded', () => {

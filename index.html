@@ -195,6 +195,7 @@
             #side-menu, #side-menu.open, #menu-scrim, #menu-scrim.open { transition: none; }
         }
         section[id] { scroll-margin-top: 5.5rem; }
+        @media (prefers-reduced-motion: reduce) { .inview { opacity: 1; transform: none; transition: none; } }
     </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-white">
@@ -683,7 +684,7 @@
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
 
         document.querySelectorAll('.inview').forEach(el => observer.observe(el));
     </script>
